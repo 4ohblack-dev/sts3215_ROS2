@@ -26,7 +26,7 @@ class ServoController(Node):
     def __init__(self):
         super().__init__('servo_controller')
 
-        self.port = self.declare_parameter('port','/dev/ttyUSB0').get_parameter_value().string_value
+        self.port = self.declare_parameter('port','/dev/ttyACM0').get_parameter_value().string_value
         self.baudrate = self.declare_parameter('baudrate',1000000).get_parameter_value().integer_value
         self.ids = self.declare_parameter('servo_ids',[1]).get_parameter_value().integer_array_value
         self.min_ticks = self.declare_parameter('min_ticks',0).get_parameter_value().integer_value
