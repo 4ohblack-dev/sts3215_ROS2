@@ -3,6 +3,13 @@ import sys
 import time
 from pathlib import Path
 
+import rclpy
+from rclpy.executors import ExternalShutdownException
+from rclpy.logging import get_logger
+from rclpy.node import Node
+from sensor_msgs.msg import JointState
+from serial import SerialException
+
 SRC_DIR = Path(__file__).resolve().parents[3] / "src"
 SDK_ROOT = SRC_DIR / "FTServo_Python"
 
@@ -11,12 +18,6 @@ if str(SDK_ROOT) not in sys.path:
 
 from scservo_sdk import COMM_SUCCESS, PortHandler
 from scservo_sdk.sms_sts import sms_sts as SmsStsPacketHandler
-import rclpy
-from rclpy.executors import ExternalShutdownException
-from rclpy.logging import get_logger
-from rclpy.node import Node
-from sensor_msgs.msg import JointState
-from serial import SerialException
 
 
 class ServoController(Node):

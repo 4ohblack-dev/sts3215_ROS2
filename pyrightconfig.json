@@ -1,0 +1,6 @@
+{
+    "extraPaths": [
+        "src/FTServo_Python",
+        "/opt/ros/lyrical/lib/python3.14/site-packages"
+    ]
+}

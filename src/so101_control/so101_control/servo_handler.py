@@ -3,23 +3,25 @@ import sys
 import time
 from pathlib import Path
 
-SRC_DIR = Path(__file__).resolve().parents[3] / "src"
-SDK_ROOT = SRC_DIR / "FTServo_Python"
-
-if str(SDK_ROOT) not in sys.path:
-    sys.path.insert(0, str(SDK_ROOT))
-
-from scservo_sdk import GroupSyncRead, PortHandler, COMM_SUCCESS
-from scservo_sdk.sms_sts import (
-    sms_sts as SmsStsPacketHandler, SMS_STS_PRESENT_POSITION_L,
-    SMS_STS_PRESENT_SPEED_L,
-)
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.logging import get_logger
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from serial import SerialException
+
+SRC_DIR = Path(__file__).resolve().parents[3] / "src"
+SDK_ROOT = SRC_DIR / "FTServo_Python"
+
+if str(SDK_ROOT) not in sys.path:
+    sys.path.insert(0, str(SDK_ROOT))
+
+from scservo_sdk import COMM_SUCCESS, GroupSyncRead, PortHandler
+from scservo_sdk.sms_sts import (
+    SMS_STS_PRESENT_POSITION_L,
+    SMS_STS_PRESENT_SPEED_L,
+    sms_sts as SmsStsPacketHandler,
+)
 
 
 class ServoController(Node):
