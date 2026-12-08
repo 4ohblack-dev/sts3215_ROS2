@@ -5,21 +5,15 @@
 		}
 	],
 	"settings": {
-		"ROS2.distro": "humble",
+		"ROS2.distro": "lyrical",
 		"python.defaultInterpreterPath": "/usr/bin/python3",
 		"python.autoComplete.extraPaths": [
 			"${workspaceFolder}/src/FTServo_Python",
-			"/home/yohku/projects/SO101/build/SO101",
-			"/home/yohku/projects/SO101/install/SO101/lib/python3.10/site-packages",
-			"/opt/ros/humble/lib/python3.10/site-packages",
-			"/opt/ros/humble/local/lib/python3.10/dist-packages"
+			"/opt/ros/lyrical/lib/python3.14/site-packages"
 		],
 		"python.analysis.extraPaths": [
 			"${workspaceFolder}/src/FTServo_Python",
-			"/home/yohku/projects/SO101/build/SO101",
-			"/home/yohku/projects/SO101/install/SO101/lib/python3.10/site-packages",
-			"/opt/ros/humble/lib/python3.10/site-packages",
-			"/opt/ros/humble/local/lib/python3.10/dist-packages"
+			"/opt/ros/lyrical/lib/python3.14/site-packages"
 		]
 	}
 }
